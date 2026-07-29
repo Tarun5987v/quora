@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Post</title>
+    <link rel="stylesheet" href="/new.css">
+</head>
+<body>
+    <div class="modal-overlay active" id="editModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>Edit Post Content</h2>
+                <button class="close-btn" type="button" aria-label="Close form">&times;</button>
+            </div>
+
+            <form id="editPostForm" method="POST" action="/posts/<%= post.id %>?_method=PATCH">
+                <div class="form-group">
+                    <label for="postContent">Content</label>
+                    <textarea id="postContent" name="content" rows="5" required><%= post.content %></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

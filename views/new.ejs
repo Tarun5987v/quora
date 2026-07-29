@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Post</title>
+    <link rel="stylesheet" href="/new.css">
+</head>
+<body>
+    <div class="modal-overlay active" id="postModal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h2>Create New Post</h2>
+      <button class="close-btn" id="closeModalBtn" aria-label="Close form">&times;</button>
+    </div>
+
+    <form id="createPostForm" method="post" action="/posts">
+      <!-- Name Input -->
+      <div class="form-group">
+        <label for="authorName">Your Name</label>
+        <input type="text" id="authorName" name="username" placeholder="e.g. Tarun" required>
+      </div>
+
+      <!-- Post Content Input -->
+      <div class="form-group">
+        <label for="postContent">Post Content</label>
+        <textarea id="postContent" name="content" rows="4" placeholder="What's on your mind?..." required></textarea>
+      </div>
+
+      <!-- Actions -->
+      <div class="form-actions">
+        <button type="button" class="btn-secondary" id="cancelBtn">Cancel</button>
+        <button type="submit" class="btn-primary">Publish Post</button>
+      </div>
+    </form>
+  </div>
+</div>
+</body>
+</html>

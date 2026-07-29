@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello, <%= post.username %>!</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="icon" type="image/png" sizes="35x35" href="/gemini-svg.svg" />
+</head>
+<body>
+    <h1>This is the post for <%= post.username %>!</h1>
+    <p style="padding-left: 5px;">Post ID: <%= post.id %></p>
+
+    <div class="posts">
+        <h3><%= post.username %></h3>
+        <h4><%= post.content %></h4>
+    </div>
+    
+</body>
+</html>

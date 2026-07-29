@@ -1,0 +1,185 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #1E293B;
+    color: #F8FAFC;
+}
+
+.navbar {
+    background: linear-gradient(90deg, #0F172A 0%, #111827 100%);
+    /* overflow: hidden; Removed or changed to clip only children, as overflow: hidden cuts off exterior glowing shadows */
+    height: 5rem;
+    width: 100%;
+    color: #F8FAFC;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    position: relative; /* Required to anchor the glow line */
+}
+
+/* Glowing bottom line */
+.navbar::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        rgba(99, 102, 241, 0) 0%,
+        rgba(99, 102, 241, 0.8) 50%,
+        rgba(99, 102, 241, 0) 100%
+    );
+    box-shadow: 0 2px 12px 1px rgba(99, 102, 241, 0.6);
+}
+
+.navbar h1 {
+    margin: 0;
+    color: #6366F1;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.logo {
+    width: 42px;
+    height: 42px;
+    margin-right: 12px;
+    object-fit: contain;
+    display: block;
+}
+
+.main {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(255px, 100%), 1fr));
+    gap: 24px;
+    padding: 50px;
+    padding-inline: 50px;
+    background-color: #1E293B;
+    min-height: 100vh;
+    width: min(100%, 1600px);
+    margin: 0 auto;
+    color: #F8FAFC;
+}
+
+.posts {
+    width: 100%;
+    max-width: 280px;
+    aspect-ratio: 255 / 315;
+    background: linear-gradient(145deg, #111827 0%, #1F2937 100%);
+    color: #E2E8F0;
+    padding: 24px;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    border-radius: 16px;
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.35);
+    margin: 0 auto;
+}
+
+.posts h3 {
+    color: #F8FAFC;
+    margin: 0 0 12px 0;
+}
+
+.posts h4 {
+    color: #CBD5E1;
+    margin: 0;
+    line-height: 1.75;
+}
+
+.post-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.view-link,
+.edit-link,
+.delete-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.view-link {
+    background-color: #334155;
+    color: #F8FAFC;
+}
+
+.edit-link {
+    background-color: #6366F1;
+    color: #FFFFFF;
+}
+
+.view-link:hover,
+.edit-link:hover {
+    transform: translateY(-1px);
+}
+
+@media (max-width: 480px) {
+    .main {
+        grid-template-columns: 1fr;
+    }
+
+    .posts {
+        max-width: 100%;
+    }
+}
+
+
+.fab-btn {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 3.5rem;   /* 56px */
+  height: 3.5rem;  /* 56px */
+  border-radius: 12px; /* Smooth rounded square like the mockup */
+  
+  /* Color matching the Electric Indigo theme */
+  background-color: #6366F1;
+  color: #FFFFFF;
+  border: none;
+  
+  /* Flexbox to center the + icon */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  cursor: pointer;
+  z-index: 100;
+  
+  /* Outer glow matching the navbar effect */
+  box-shadow: 
+    0 4px 15px rgba(99, 102, 241, 0.4),
+    0 0 25px rgba(99, 102, 241, 0.25);
+    
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Hover effect */
+.fab-btn:hover {
+  background-color: #4F46E5; /* Slightly darker indigo on hover */
+  transform: translateY(-3px); /* Subtle float-up */
+  box-shadow: 
+    0 6px 20px rgba(99, 102, 241, 0.6),
+    0 0 30px rgba(99, 102, 241, 0.4);
+}
+
+/* Click effect */
+.fab-btn:active {
+  transform: translateY(0) scale(0.96);
+}
+
+
+
+

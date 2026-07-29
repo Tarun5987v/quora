@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qura</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="icon" type="image/png" sizes="35x35" href="/gemini-svg.svg" />
+</head>
+<body>
+    <div class="navbar">
+        <img src="/gemini-svg.svg" alt="Qura Logo" class="logo">
+        <h1>Qura</h1>
+    </div>
+
+    <div class="main">
+     <%  for(let post of posts) {%>
+         
+    <div class="posts">
+        <h3><%= post.username %></h3>
+        <h4><%= post.content %></h4>
+        <div class="post-actions">
+            <a class="view-link" href="/posts/<%= post.id %>">View Post</a>
+            <a class="edit-link" href="/posts/<%= post.id %>/update">Edit</a>
+
+            <form action="/posts/<%= post.id %>?_method=DELETE" method="POST">
+                <button type="submit" class="delete-link">Delete</button>
+            </form>
+        </div>
+    </div>
+    <% }  %>
+    <a href="/posts/new"><button class="fab-btn" aria-label="Add new post">
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="12" y1="5" x2="12" y2="19"></line>
+    <line x1="5" y1="12" x2="19" y2="12"></line>
+  </svg>
+</button></a>
+
+    
+     
+    </div>
+</body>
+</html>
